@@ -76,11 +76,11 @@ AMBIENTES.forEach((amb, i) => {
 });
 
 // ---------- Abrir / fechar tour ----------
-function abrirTour(indice, comIntro) {
+async function abrirTour(indice, comIntro) {
   indiceAtual = indice;
   tourEl.classList.add('aberto');
   document.body.style.overflow = 'hidden';
-  if (!viewer) viewer = criarViewer();
+  if (!viewer) viewer = await criarViewer(); // aguarda o Three.js carregar
   if (comIntro) {
     mostrarIntro(() => entrarAmbiente(indiceAtual, false));
   } else {
@@ -94,7 +94,7 @@ function fecharTour() {
   document.body.classList.remove('limpo');
   document.body.style.overflow = '';
   clearTimeout(introTimer);
-  if (viewer) viewer.parar();
+  if (viewer && typeof viewer.parar === 'function') viewer.parar();
 }
 
 $('#btn-iniciar').addEventListener('click', () => abrirTour(0, true));
@@ -150,7 +150,7 @@ function entrarAmbiente(i, animar) {
   $('#tour-nome').textContent = amb.nome;
   $('#tour-desc').textContent = amb.desc;
   document.querySelectorAll('.mini').forEach((m, j) => m.classList.toggle('ativo', j === i));
-  if (viewer) viewer.mostrar(amb, animar);
+  if (viewer && typeof viewer.mostrar === 'function') viewer.mostrar(amb, animar);
 }
 
 // ---------- Dica de arrastar ----------
@@ -203,6 +203,7 @@ function criarViewer3D(THREE) {
   let arrastando = false, ultimoX = 0, ultimoY = 0;
   let ultimaInteracao = Date.now();
   let rodando = true;
+  let loopAtivo = false;
   let fovAlvo = 72;
   const v = {
     pronto: false,
@@ -220,13 +221,13 @@ function criarViewer3D(THREE) {
       }
       v.pronto = true;
       rodando = true;
-      requestAnimationFrame(loop);
+      if (!loopAtivo) { loopAtivo = true; requestAnimationFrame(loop); }
     },
     parar() { rodando = false; },
   };
 
   function loop() {
-    if (!rodando || !tourEl.classList.contains('aberto')) return;
+    if (!rodando || !tourEl.classList.contains('aberto')) { loopAtivo = false; return; }
     requestAnimationFrame(loop);
     // inércia
     if (!arrastando) {

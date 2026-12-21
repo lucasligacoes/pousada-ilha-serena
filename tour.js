@@ -16,22 +16,22 @@ const AMBIENTES = [
   {
     id: 'sala', num: '01', nome: 'Sala de estar',
     desc: 'Sofás de linho, madeira e o mar como parede. O coração da ilha, aberto para o pôr do sol.',
-    img: 'img/pano-sala.jpg', yaw: 0,
+    img: 'img/pano-sala.jpg', yaw: 3.46,
   },
   {
     id: 'cozinha', num: '02', nome: 'Cozinha',
     desc: 'Cozinha gourmet de mármore e teca, café da manhã com vista para o mar e chef particular.',
-    img: 'img/pano-cozinha.jpg', yaw: 0,
+    img: 'img/pano-cozinha.jpg', yaw: 1.57,
   },
   {
     id: 'suite', num: '03', nome: 'Suíte de vidro',
     desc: 'Acorde com o mar. Paredes de vidro, cama king e um deck só seu sobre a baía.',
-    img: 'img/pano-suite.jpg', yaw: 0,
+    img: 'img/pano-suite.jpg', yaw: 2.51,
   },
   {
     id: 'spa', num: '04', nome: 'Spa',
     desc: 'Massagem ao som das ondas, piscina de imersão e o pôr do sol como teto.',
-    img: 'img/pano-spa.jpg', yaw: 0,
+    img: 'img/pano-spa.jpg', yaw: 1.88,
   },
 ];
 

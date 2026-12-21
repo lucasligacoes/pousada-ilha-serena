@@ -16,7 +16,7 @@ const AMBIENTES = [
   {
     id: 'sala', num: '01', nome: 'Sala de estar',
     desc: 'Sofás de linho, madeira e o mar como parede. O coração da ilha, aberto para o pôr do sol.',
-    img: 'img/pano-sala.jpg', yaw: 5.97,
+    img: 'img/pano-sala.jpg', yaw: 5.72,
   },
   {
     id: 'cozinha', num: '02', nome: 'Cozinha',
